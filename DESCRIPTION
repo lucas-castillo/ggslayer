@@ -2,13 +2,12 @@ Package: ggslayer
 Type: Package
 Title: What the Package Does (Title Case)
 Version: 0.1.0
-Authors@R: c(
+Authors@R: 
     person(
-      "Jane", "Doe",
-      email = "jane@example.com",
-      role = c("aut", "cre")
+      "Lucas", "Castillo", 
+      email="lucas.castillo@warwick.ac.uk", 
+      role = c("aut", "cph", "cre")
     )
-  )
 Description: More about what it does (maybe more than one line).
     Continuation lines should be indented.
 License: GPL (>= 3)
