@@ -19,3 +19,7 @@ Suggests:
 Remotes: 
     r-lib/usethis,
     r-lib/devtools
+Imports: 
+    ggplot2,
+    patchwork
+Config/roxygen2/version: 8.1.1
