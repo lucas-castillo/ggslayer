@@ -10,7 +10,7 @@
 #' @returns No returns. Saves N+1 plots in folder, where N is number of layers
 #' @export
 #'
-ggslay <- function(p = get_last_plot(), folder, ext="png", ...) {
+ggslay <- function(p = ggplot2::get_last_plot(), folder, ext="png", ...) {
   plots <- list()
   p.copy <- p
   layers <- p.copy@layers
@@ -25,7 +25,7 @@ ggslay <- function(p = get_last_plot(), folder, ext="png", ...) {
   plots <- patchwork::align_patches(plots)
 
   for (i in 1:length(plots)){
-    ggsave(
+    ggplot2::ggsave(
       plot = plots[[i]],
       filename = paste(folder, "/", n_layers - i + 2, ".", ext, sep=""),
       ...
