@@ -1,18 +1,35 @@
-# Hello, world!
-#
-# This is an example function named 'hello' 
-# which prints 'Hello, world!'.
-#
-# You can learn more about package authoring with RStudio at:
-#
-#   https://r-pkgs.org
-#
-# Some useful keyboard shortcuts for package authoring:
-#
-#   Install Package:           'Ctrl + Shift + B'
-#   Check Package:             'Ctrl + Shift + E'
-#   Test Package:              'Ctrl + Shift + T'
 
-hello <- function() {
-  print("Hello, world!")
+
+#' ggslay
+#'
+#' @param p Last plot
+#' @param folder folder name where to save to
+#' @param ext extension (e.g. "png", "jpeg", etc.)
+#' @param ... parameters to send to ggsave
+#'
+#' @returns No returns. Saves N+1 plots in folder, where N is number of layers
+#' @export
+#'
+ggslay <- function(p = get_last_plot(), folder, ext="png", ...) {
+  plots <- list()
+  p.copy <- p
+  layers <- p.copy@layers
+  n_layers <- length(layers)
+  plots[[1]] <- p.copy
+  for (l in n_layers:1){
+    layers[l] <- NULL
+    p.copy@layers <- layers
+    plots[[n_layers - l + 2]] <- p.copy
+  }
+
+  plots <- patchwork::align_patches(plots)
+
+  for (i in 1:length(plots)){
+    ggsave(
+      plot = plots[[i]],
+      filename = paste(folder, "/", n_layers - i + 2, ".", ext, sep=""),
+      ...
+    )
+  }
+
 }
